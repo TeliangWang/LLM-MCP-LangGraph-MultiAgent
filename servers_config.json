@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "weather": {
+      "command": "python",
+      "args": ["weather_server.py"],
+      "transport": "stdio"
+    },
+    "write": {
+      "command": "python",
+      "args": ["write_server.py"],
+      "transport": "stdio"
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+          "-y",
+          "@modelcontextprotocol/server-filesystem",
+          "./"
+      ],
+      "transport": "stdio"
+    },
+    "mcp-server-firecrawl": {
+      "command": "npx",
+      "args": ["-y", "firecrawl-mcp"],
+      "env": {
+        "FIRECRAWL_API_KEY": "fc-xxxxxxxx"
+      },
+        "transport": "stdio"
+    }
+  }
+}
